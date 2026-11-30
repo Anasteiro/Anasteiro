@@ -17,6 +17,7 @@ I study Computer Science at the National and Kapodistrian University of Athens a
 ## Recently shipped
 
 <!-- RECENT:START -->
+- Nothing public this month.
 <!-- RECENT:END -->
 
 ## How I work
