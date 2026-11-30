@@ -12,7 +12,7 @@ I study Computer Science at the National and Kapodistrian University of Athens a
 | **[StudentBridge](https://github.com/Anasteiro/StudentBridge)**<br><sub>1st place, EKPATHON 2026 (NKUA)</sub> | One lecture in, every student gets the version they need: a Greek Sign Language avatar driven live from speech, course notes rewritten for dyslexia, ADHD and low vision by a local model, and hands-free computer control from head and face movement. Python, FastAPI, three.js, MediaPipe. 800+ tests. |
 | **[Quality Reports for OASA](https://github.com/konsamarinas/ekpathon-mini-2026-1)**<br><sub>1st of 10 teams, EKPATHON Mini 2026</sub> | In-app reporting for Athens public transport (crowding, ride quality, staff) with a passenger reward loop. Written in pure C, UI included, in three hours, without AI tools. |
 | **[Lookalike Finder](https://github.com/Anasteiro/dinnovation-lookalike-finder)**<br><sub>ForceCRM data challenge, NKUA</sub> | Finds businesses that resemble a company's best customers and explains why, entirely offline. Measured every model choice against a held-out split before shipping it. 108 tests. |
-| **[Street Ledger](https://github.com/CtrlTheCityGov/Enodia)**<br><sub>Apps4Athens 3.0, City of Athens</sub> | Civic open-data tool built at the municipal smart-city hackathon. |
+| **[Enodia (Street Ledger)](https://github.com/CtrlTheCityGov/Enodia)**<br><sub>Apps4Athens 3.0, City of Athens</sub> | Civic open-data tool built at the municipal smart-city hackathon. |
 
 ## Recently shipped
 

@@ -22,33 +22,26 @@ def fetch(url):
 
 
 def items():
-    seen, out = set(), []
-    for ev in fetch(f"https://api.github.com/users/{USER}/events/public?per_page=100"):
-        repo = ev["repo"]["name"]
-        if repo.lower() == f"{USER}/{USER}".lower():
+    """Latest release or commit per public repo, newest first."""
+    found = []
+    repos = fetch(f"https://api.github.com/users/{USER}/repos?sort=pushed&per_page=10")
+    for r in repos:
+        name = r["name"]
+        if name.lower() == USER.lower() or r.get("fork"):
             continue
-        day = ev["created_at"][:10]
-        if ev["type"] == "ReleaseEvent" and ev["payload"]["action"] == "published":
-            rel = ev["payload"]["release"]
-            key = ("rel", repo, rel["tag_name"])
-            text = f"Released **{rel['name'] or rel['tag_name']}** in [{repo.split('/')[1]}]({rel['html_url']})"
-        elif ev["type"] == "PushEvent" and ev["payload"].get("commits"):
-            msg = ev["payload"]["commits"][-1]["message"].splitlines()[0][:90]
-            key = ("push", repo, msg)
-            text = f"[{repo.split('/')[1]}](https://github.com/{repo}): {msg}"
-        elif ev["type"] == "PullRequestEvent" and ev["payload"]["action"] == "closed" and ev["payload"]["pull_request"].get("merged"):
-            pr = ev["payload"]["pull_request"]
-            key = ("pr", pr["html_url"])
-            text = f"Merged PR [{pr['title'][:80]}]({pr['html_url']}) in {repo}"
-        else:
-            continue
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append(f"- `{day}` {text}")
-        if len(out) == LIMIT:
-            break
-    return out
+        try:
+            rel = fetch(f"https://api.github.com/repos/{USER}/{name}/releases/latest")
+            found.append((rel["published_at"], f"Released **{rel['name'] or rel['tag_name']}** in [{name}]({rel['html_url']})"))
+        except Exception:
+            pass
+        try:
+            c = fetch(f"https://api.github.com/repos/{USER}/{name}/commits?per_page=1")[0]
+            msg = c["commit"]["message"].splitlines()[0][:90]
+            found.append((c["commit"]["committer"]["date"], f"[{name}]({r['html_url']}): {msg}"))
+        except Exception:
+            pass
+    found.sort(reverse=True)
+    return [f"- `{d[:10]}` {t}" for d, t in found[:LIMIT]]
 
 
 def main():
