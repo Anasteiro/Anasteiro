@@ -17,7 +17,10 @@ I study Computer Science at the National and Kapodistrian University of Athens a
 ## Recently shipped
 
 <!-- RECENT:START -->
-- Nothing public this month.
+- `2026-11-30` [StudentBridge](https://github.com/Anasteiro/StudentBridge): StudentBridge: 1st place at EKPATHON 2026
+- `2026-11-30` Released **FacePilot v1.0** in [StudentBridge](https://github.com/Anasteiro/StudentBridge/releases/tag/facepilot-v1.0)
+- `2026-11-08` [dinnovation-lookalike-finder](https://github.com/Anasteiro/dinnovation-lookalike-finder): Release v30.6: faster market build, PU features and analysis (results unchanged)
+- `2026-10-10` [anasteiro.github.io](https://github.com/Anasteiro/anasteiro.github.io): Update README.md
 <!-- RECENT:END -->
 
 ## How I work
