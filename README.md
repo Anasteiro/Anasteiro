@@ -3,7 +3,7 @@
   <img src="assets/header-light.svg" alt="Anastasis Anastasiou. Computer Science at NKUA, Athens. I build software end to end, from C to full-stack products." width="100%">
 </picture>
 
-I study Computer Science at the National and Kapodistrian University of Athens and build software end to end, from systems code in C to full-stack products. I care about software that runs on the user's own machine, and about measuring a result before claiming it.
+I study Computer Science at the National and Kapodistrian University of Athens and build software end to end, from systems code in C to full-stack products.
 
 ## Selected work
 
@@ -33,5 +33,3 @@ Rebuilding SignFlow's avatar so hands, fingers and facial expression, the parts 
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/anastasis-anastasiou-049084246/) &nbsp;·&nbsp; [Email](mailto:aanastasiou2008@gmail.com)
-
-<sub>Outside code: two short documentaries on the history of Palaio Faliro, both selected for the Panhellenic Student Conference at the University of Patras. Greek native, English at Cambridge C2.</sub>
