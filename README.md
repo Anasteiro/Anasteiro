@@ -35,4 +35,4 @@ Rebuilding SignFlow's avatar so hands, fingers and facial expression, the parts 
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/anastasis-anastasiou-049084246/) &nbsp;·&nbsp; [Email](mailto:aanastasiou2008@gmail.com)
+[Website](https://anastasiou.dev) &nbsp;·&nbsp; [CV](https://cv.anastasiou.dev) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/anastasis-anastasiou-049084246/) &nbsp;·&nbsp; [Email](mailto:anastasis@anastasiou.dev)
