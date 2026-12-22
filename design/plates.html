@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>README plates</title>
+<!-- Source of every image in the README. build.py photographs each .plate
+     and saves each .divider as an SVG. Colors and type match anastasiou.dev. -->
+<style>
+@font-face{font-family:PlateSerif;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+@font-face{font-family:PlateSerif;font-style:italic;src:url(fonts/source-serif-4-latin-400-italic.woff2)}
+@font-face{font-family:PlateSerif;font-weight:600;src:url(fonts/source-serif-4-latin-600-normal.woff2)}
+@font-face{font-family:PlateSerifGreek;src:url(fonts/source-serif-4-greek-400-normal.woff2)}
+@font-face{font-family:PlateSerifGreek;font-weight:600;src:url(fonts/source-serif-4-greek-600-normal.woff2)}
+@font-face{font-family:Sans;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:Sans;font-weight:600;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2)}
+@font-face{font-family:SansGreek;src:url(fonts/ibm-plex-sans-greek-400-normal.woff2)}
+@font-face{font-family:SansGreek;font-weight:600;src:url(fonts/ibm-plex-sans-greek-600-normal.woff2)}
+:root{--page:oklch(.96 .007 80);--ink:oklch(.235 .008 60);--soft:oklch(.455 .015 65);--rule:oklch(.86 .01 78);--root:oklch(.53 .035 63);--accent:oklch(.43 .125 29)}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;font-family:Sans,SansGreek}
+.plate{position:relative;overflow:hidden;background:var(--page);color:var(--ink);margin-bottom:40px}
+.wide{width:880px}.narrow{width:400px}
+.plate:not(.fig)>svg{position:absolute;inset:0;width:100%;height:100%}
+.tulip{position:absolute}
+.name{position:absolute;font:400 76px/1 PlateSerif,PlateSerifGreek;letter-spacing:-.02em}
+.intro{position:absolute;font:400 21px/1.42 PlateSerif,PlateSerifGreek}
+.label{position:absolute;font-size:14.5px;line-height:1.38;color:var(--soft)}
+.label b{font-weight:400;color:var(--ink)}
+.label i{display:block;font:italic 400 20px/1.25 PlateSerif,PlateSerifGreek;color:var(--ink)}
+.fig{padding:34px 48px 32px}.narrow.fig{padding:24px 22px}
+.fig h2{font:400 23px/1.25 PlateSerif,PlateSerifGreek;letter-spacing:-.01em}.narrow.fig h2{font-size:20px;white-space:nowrap}
+svg text{font-family:Sans,SansGreek}
+.fig svg{display:block;width:100%;margin-top:22px}
+</style>
+
+<section class="plate wide" id="hero" style="height:730px">
+  <svg id="hero-roots"></svg>
+  <img class="tulip" src="tulip.webp" alt="">
+  <h1 class="name" style="left:44px;top:150px">Anastasis<br>Anastasiou</h1>
+  <p class="intro" style="left:48px;top:334px;width:330px">Computer Science student in Athens. I&nbsp;build software end to end, from C to machine learning on a laptop.</p>
+</section>
+
+<section class="plate narrow" id="hero-narrow" style="height:740px">
+  <svg id="hero-narrow-roots"></svg>
+  <img class="tulip" src="tulip.webp" alt="">
+  <h1 class="name" style="left:22px;top:24px;font-size:56px">Anastasis<br>Anastasiou</h1>
+</section>
+
+<section class="plate wide fig" id="sentence"><h2>“I did not understand recursion.”</h2><svg></svg></section>
+<section class="plate narrow fig" id="sentence-narrow"><h2>“I did not understand recursion.”</h2><svg></svg></section>
+<section class="plate wide fig" id="recall"><h2>Hidden clients found in the top 2,000</h2><svg></svg></section>
+<section class="plate narrow fig" id="recall-narrow"><h2>Hidden clients found in the top 2,000</h2><svg></svg></section>
+
+<svg class="divider" id="root-1"></svg>
+<svg class="divider" id="root-2"></svg>
+<svg class="divider" id="root-3"></svg>
+
+<script>
+const NS="http://www.w3.org/2000/svg", css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+function el(parent,tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;parent.append(e);return e}
+
+/* Roots. Same method as src/lib/roots.ts on the site: a smooth line with a
+   slight tremor, thinning as it goes, with fine hairs. Seeded, so rebuilding
+   gives the same drawing. */
+function grower(svg,seed,color){
+  const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  function curve(p,tremor){
+    const out=[],a=rnd()*6,b=rnd()*6;
+    for(let i=0;i<p.length-1;i++){
+      const p1=p[i],p2=p[i+1],p0=p[i-1]??p1,p3=p[i+2]??p2,d=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1]);
+      const g=d(p1,p2)||1,be=d(p0,p1),af=d(p2,p3),n=Math.max(3,Math.round(g/5));
+      for(let j=i?1:0;j<=n;j++){
+        const t=j/n,at=k=>(2*t**3-3*t**2+1)*p1[k]+(t**3-2*t**2+t)*(p2[k]-p0[k])*g/(be+g)+(3*t**2-2*t**3)*p2[k]+(t**3-t**2)*(p3[k]-p1[k])*g/(g+af);
+        const u=out.length*5,s=tremor*Math.min(1,out.length/8);
+        out.push([at(0)+s*(Math.sin(u/47+a)+.5*Math.sin(u/19+b)),at(1)+s*(Math.sin(u/39+b)+.5*Math.sin(u/17+a))]);
+      }
+    }
+    return out;
+  }
+  function root(points,thick,thin,tremor=1.6){
+    const l=curve(points,tremor);
+    for(let i=0;i<l.length-1;i+=4)
+      el(svg,"path",{d:"M"+l.slice(i,i+5).map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"),stroke:color,"stroke-width":(thick+(thin-thick)*(i/l.length)**.7).toFixed(2),fill:"none","stroke-linecap":"round","stroke-linejoin":"round"});
+    return l;
+  }
+  function hairs(l,every,len){
+    for(let i=Math.round(every*(.5+rnd()*.5));i<l.length-4;i+=Math.round(every*(.6+rnd()*.8))){
+      const a=l[i],b=l[i+3],s=rnd()<.5?-1:1,an=Math.atan2(b[1]-a[1],b[0]-a[0])+s*(.55+rnd()*.5),L=len*(.45+rnd()*.8),be=an-s*.35;
+      root([a,[a[0]+Math.cos(an)*L*.5,a[1]+Math.sin(an)*L*.5],[a[0]+Math.cos(be)*L,a[1]+Math.sin(be)*L]],.95,.45,.4);
+    }
+  }
+  return {root,hairs};
+}
+
+/* Hero: the tulip and what it stands for. Label anchors are in the
+   coordinates of tulip.webp, 1100 by 1629. */
+function hero(id,{scale,base,labels,roots,seed}){
+  const plate=document.getElementById(id),svg=plate.querySelector("svg"),img=plate.querySelector("img");
+  const x=u=>base[0]+(u-543)*scale,y=v=>base[1]+(v-1580)*scale;
+  svg.setAttribute("viewBox",`0 0 ${plate.offsetWidth} ${plate.offsetHeight}`);
+  Object.assign(img.style,{left:x(0)+"px",top:y(0)+"px",width:1100*scale+"px"});
+  const g=grower(svg,seed,css("--root"));
+  for(const [pts,thick,every,len] of roots) g.hairs(g.root([base,...pts],thick,.7),every,len);
+  const top=el(plate,"svg",{viewBox:svg.getAttribute("viewBox")});
+  for(const [name,text,at,lx,w] of labels){
+    const p=at.px??[x(at[0]),y(at[1])],ly=p[1],left=lx<p[0];
+    const d=document.createElement("p");d.className="label";d.innerHTML=`<i>${name}</i>${text}`;
+    Object.assign(d.style,{left:lx+"px",top:ly-13+"px",width:w+"px"});plate.append(d);
+    const r=document.createRange();r.selectNodeContents(d.querySelector("i"));
+    const edge=left?r.getBoundingClientRect().right-plate.getBoundingClientRect().left+8:lx-9;
+    el(top,"line",{x1:p[0],y1:p[1],x2:edge,y2:ly,stroke:css("--ink"),"stroke-width":.9});
+    el(top,"circle",{cx:p[0],cy:p[1],r:2.4,fill:css("--ink")});
+  }
+}
+const T=["what people touch<br><b>React, Three.js, TypeScript</b>","what carries it up<br><b>Python, FastAPI</b>","what turns light into sugar<br><b>Whisper, scikit-learn, MediaPipe</b>","what it all stands on<br><b>C</b>"];
+
+/* Figure 2: real output of StudentBridge's grammar module. */
+function sentence(id,W,cols,mid,size){
+  const H=size*8.7,svg=document.querySelector(`#${id} svg`);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const top=[["Δεν","not"],["κατάλαβα","I understood"],["την","the"],["αναδρομή","recursion"]],
+        bot=[["ΚΑΤΑΛΑΒΑΙΝΩ","understand"],["ΟΧΙ","not"],["ΑΝΑΔΡΟΜΗ","no sign, so spelled"]];
+  const y1=size*2.35,y2=size*6.25,t=(x,y,s,f,b,w)=>el(svg,"text",{x,y,"font-size":s,fill:css(f),"font-weight":w??400,"text-anchor":"middle"},b);
+  [[cols[0],mid[1]],[cols[1],mid[0]],[cols[3],mid[2]]].forEach(([a,b])=>el(svg,"path",{d:`M${a} ${y1}C${a} ${y1+size*2} ${b} ${y2-size*2} ${b} ${y2}`,fill:"none",stroke:css("--accent"),"stroke-width":1.8}));
+  top.forEach(([g,e],i)=>{const n=t(cols[i],size*.9,size,i==2?"--soft":"--ink",g);if(i==2)n.setAttribute("text-decoration","line-through");t(cols[i],size*1.95,size*.66,"--soft",e)});
+  bot.forEach(([g,e],i)=>{t(mid[i],y2+size*1.15,size*.92,"--accent",g,600);t(mid[i],y2+size*2.2,size*.66,"--soft",e)});
+}
+
+/* Figure 3: docs/MODEL_DATA_CARD.md, section 3b, in the Lookalike Finder repo. */
+const ROWS=[["TF-IDF and SVD","what we kept",55.2,1.6],["multilingual-e5-base","neural model",50.3,2.3],["BGE-M3","neural model",48.8,2.6],["Same activity code","baseline",7.5,1.2]],CHANCE=2000/24424*100;
+function recall(id,W,narrow){
+  const svg=document.querySelector(`#${id} svg`),x0=narrow?0:230,x1=narrow?W:W-120,rh=narrow?64:52,H=rh*4+46,x=v=>x0+(x1-x0)*v/60;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const t=(X,Y,b,f="--ink",o={})=>el(svg,"text",{x:X,y:Y,fill:css(f),"font-size":15,...o},b);
+  // On the narrow plate names sit above their marks, so rules stop short of them.
+  const bands=narrow?ROWS.map((_,i)=>[rh*i+35,rh*i+57]):[[0,rh*4]];
+  const rule=(v,o)=>bands.forEach(([a,b])=>el(svg,"line",{x1:x(v),x2:x(v),y1:a,y2:b,...o}));
+  for(const v of [0,20,40,60]){rule(v,{stroke:css("--rule")});if(v)t(x(v),rh*4+20,v+"%","--soft",{"text-anchor":v==60?"end":"middle","font-size":13})}
+  rule(CHANCE,{stroke:css("--ink"),"stroke-width":1.6});
+  t(x(CHANCE),rh*4+22,"chance, "+CHANCE.toFixed(1)+"%","--ink",{"text-anchor":"middle","font-size":13});
+  ROWS.forEach(([n,d,m,c],i)=>{
+    const y=rh*i,on=i==0,col=css(on?"--accent":"--soft"),cy=narrow?y+46:y+rh/2,w={"font-weight":on?600:400};
+    if(narrow){t(0,y+22,n,"--ink",w);t(W,y+22,`${m.toFixed(1)}% ± ${c.toFixed(1)}`,"--ink",{...w,"text-anchor":"end"})}
+    else{t(0,cy-2,n,"--ink",w);t(0,cy+16,d,"--soft",{"font-size":13});t(W,cy+5,`${m.toFixed(1)}% ± ${c.toFixed(1)}`,"--ink",{...w,"text-anchor":"end"})}
+    el(svg,"line",{x1:x(m-c),x2:x(m+c),y1:cy,y2:cy,stroke:col,"stroke-width":2});
+    el(svg,"circle",{cx:x(m),cy,r:5,fill:col,stroke:css("--page"),"stroke-width":1.5});
+  });
+}
+
+/* Dividers: one root crossing the column. Transparent, and mid-brown so it
+   reads on GitHub's light and dark backgrounds alike. */
+function divider(id,seed,pts,branches){
+  const svg=document.getElementById(id);for(const [k,v] of Object.entries({viewBox:"0 0 880 64",width:880,height:64}))svg.setAttribute(k,v);
+  const g=grower(svg,seed,"#8a7565"),l=g.root(pts,3,.6);g.hairs(l,15,17);
+  for(const [i,dx,dy] of branches){const a=l[Math.round(l.length*i)];g.hairs(g.root([a,[a[0]+dx*.5,a[1]+dy*.7],[a[0]+dx,a[1]+dy]],1.5,.5,.8),14,9)}
+}
+
+document.fonts.ready.then(async()=>{
+  await Promise.all([...document.fonts].map(f=>f.load()));
+  hero("hero",{scale:.36,base:[574,582],seed:1645,
+    labels:[["Petals",T[0],[742,205],690,180],["Stem",T[1],[556,760],690,180],["Leaves",T[2],[702,1230],690,180],["Roots",T[3],{px:[640,640]},690,150]],
+    roots:[[[[578,640],[570,690],[576,740]],4.4,16,26],[[[540,612],[440,640],[330,650],[170,684],[40,690]],2.8,17,24],[[[552,622],[500,672],[430,704],[390,745]],2.3,16,20],[[[606,608],[640,640],[668,690],[720,745]],2.5,16,18],[[[560,630],[528,690],[520,745]],1.8,15,16],[[[590,626],[616,680],[622,745]],1.7,15,16]]});
+  hero("hero-narrow",{scale:.315,base:[292,640],seed:1645,
+    labels:[["Petals",T[0],[352,236],22,140],["Stem",T[1],[555,680],22,140],["Leaves",T[2],[508,1010],22,180],["Roots",T[3],{px:[222,680]},22,150]],
+    roots:[[[[295,680],[289,712],[294,750]],3.6,14,18],[[[264,662],[222,680],[196,710],[180,750]],2.3,14,14],[[[318,662],[350,684],[400,700]],2.2,14,14],[[[282,676],[258,712],[250,750]],1.7,14,12],[[[304,672],[324,712],[334,750]],1.7,14,12]]});
+  sentence("sentence",784,[96,290,430,650],[190,430,650],24);
+  sentence("sentence-narrow",356,[24,120,206,304],[66,184,292],18.5);
+  recall("recall",784,false);recall("recall-narrow",356,true);
+  divider("root-1",7,[[0,30],[180,26],[400,36],[640,24],[800,34]],[[.3,120,20],[.55,140,-18],[.75,90,18]]);
+  divider("root-2",91,[[880,28],[690,36],[460,26],[230,36],[60,28]],[[.25,-130,-16],[.5,-120,22],[.72,-90,-14]]);
+  divider("root-3",1645,[[0,26],[160,34],[330,28],[500,36],[600,30]],[[.35,110,18],[.6,120,-16]]);
+  document.body.dataset.ready=1;
+});
+</script>
+</html>
